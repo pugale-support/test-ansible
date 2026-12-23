@@ -1,0 +1,14 @@
+---
+- name: Wait for Ansible Controller job to complete
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Wait for job
+      ansible.controller.job_wait:
+        job_id: 8
+      register: job_result
+
+    - name: Display job result
+      ansible.builtin.debug:
+        var: job_result
