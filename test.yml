@@ -1,0 +1,14 @@
+---
+- name: Create user and pause execution
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create user named yash
+      ansible.builtin.user:
+        name: yash
+        state: present
+
+    - name: Pause execution for 15 minutes
+      ansible.builtin.pause:
+        minutes: 15
